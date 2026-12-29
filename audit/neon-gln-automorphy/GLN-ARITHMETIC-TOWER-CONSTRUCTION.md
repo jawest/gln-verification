@@ -4,7 +4,7 @@
 > - **Part A (§1):** How the measured tower, windows, unitary list-tower realizations (`T.Realises`), comparison conductor (`IsComplete.logConductor`), and multiplicity bound (`T.le_count` in `CentralEigenvalue.lean`) are constructed from `CurvesAndFibres` and `TowerOfCurves`.
 > - **Part B (§2):** How an integral form generates far boxes (`Lattice.Far`, `HasRealDigits`) with slope $w/2$, register dimension factor $r^2$, and complement injectivity; how `centre.compares` compares shifted heights; and how periods are constructed away from $\ell$ (`T.exists_constant_period`) vs. above $\ell$ (`IsCrystal.exists_isFrobeniusPeriod`).
 > - **Part C (§3):** Human-notation proofs of both counting engines — the scalar no-shrinking engine (`Count.lean`, `Shrinking.lean`, `BoxGroups.lean`) and the strict Jordan-block engine (`StrictInequality.lean`, `Multiplicity.lean`, `NilpotentPartInBox.lean`, `DimensionCountsHiddenNumberProblem.lean`) — plus a worked numerical finite-box toy calculation carrying every constant and both strict inequalities.
-> - **Provenance & Opaque Inputs (§4–§5):** Pinned declaration table and an explicit list of genuinely opaque lower-layer primitives still not unpacked.
+> - **Provenance & Opaque Inputs (§4–§5):** Pinned declaration table and an explicit list of genuinely opaque lower-layer primitives still not unpacked here (subsequently reconstructed in [GLN-TOWER-FOUNDATIONS.md](./GLN-TOWER-FOUNDATIONS.md)).
 >
 > **Scope boundaries:** Strictly focused on the arithmetic-tower, far-box, period-transport, and counting-engine machinery. Does not duplicate Codex's global automorphic-transfer / descent manuscript, the local de Rham proof guide ([LOCAL-DE-RHAM-PROOF-GUIDE.md](./LOCAL-DE-RHAM-PROOF-GUIDE.md)), or bulk Lean kernel checks.
 >
@@ -151,7 +151,7 @@ Where do the two global inputs used in `CentralEigenvalue.lean` — `T.LogConduc
 
 2. **From `T.Realises` to `integral_ofDegree` to `T.le_count` (`Parameters/WeilKernel.lean:162-182`, `WeilGroups/Eigenspace.lean:16-166`):**
    - For a realization `U` of an arithmetic representation `ar` with attached parameter `P` (`Belongs σ 𝒮 (2β) (tr R) P`), `real.hasCharacter ar` constructs `T.HasCharacter σ (2β) (tr R) (tr U)`.
-   - `HasCharacter.exists_integral_eq` ([`WeilKernel.lean:162-170`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/WeilKernel.lean#L162-L170)) matches the integral of $\mathrm{tr}(U(x.\mathrm{sheet}))$ over `T.total` on any measurable set $A \subset (0, \infty)$ of full measure to the Weil-kernel pairing against `placeMeasure`. Specializing $A$ to the atomic height $\{j \log p\}$ (`ofDegree p j`) gives **`integral_ofDegree`** ([`WeilKernel.lean:172-181`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/WeilKernel.lean#L172-L181)):
+   - `HasCharacter.exists_integral_eq` ([`WeilKernel.lean:162-170`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/WeilKernel.lean#L162-L170)) takes any measurable set $A \subseteq (0, \infty)$ of finite `placeMeasure` on which the pullback measure equality `full : T.total (Pt.u ⁻¹' A) = placeMeasure A` holds, and matches the integral of $D(x.u)\,\mathrm{tr}(U(x.\mathrm{sheet}))$ over `Pt.u ⁻¹' A` against `T.total` to the Weil-kernel integral over $A$ against `placeMeasure`. Specializing $A$ to the atomic singleton `{point p j}` ($= \{(j+1)\log p\}$, whose preimage is `ofDegree p (j+1)`), **`integral_ofDegree`** ([`WeilKernel.lean:172-181`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/WeilKernel.lean#L172-L181)) explicitly verifies the measure equality **`T.total (ofDegree p (j+1)) = placeMeasure {point p j}`** on that singleton (both sides equal `ENNReal.ofReal (log p)` by `T.total_ofDegree p.2 pos` and `Phase.placeMeasure_point`; it does *not* assume a singleton is globally full measure!) to yield:
      $$\forall p\text{ prime},\;\forall j \ge 1, \qquad \int_{\mathrm{ofDegree}\ p\ j} \mathrm{tr}\bigl(U(x.\mathrm{sheet})\bigr)\,dT.\mathrm{total}(x) \;=\; (\log p) \cdot \sum_{\alpha \in P.\mathrm{roots}\ p} \alpha^j.$$
    - Given `∀ α ∈ P.roots p, ‖α‖ ≤ 1` (`c.norm_root_le`, [`WeilKernel.lean:147-150`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/WeilKernel.lean#L147-L150)), **`T.integral_finrank`** ([`Eigenspace.lean:127-159`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/WeilGroups/Eigenspace.lean#L127-L159)) applies the Cesàro mean $\frac{1}{n}\sum_{j=0}^{n-1} \omega^{-(j+1)} \mathrm{tr}(U)$ (`tendsto_matrix_trace`, lines 98–108, which converges pointwise at each place $v$ to $\dim_{\mathbb{C}} E_v$ for $\|\omega\| = 1$) and dominated convergence (`‖tr U‖ ≤ r`) to obtain:
      $$\int_{\{v : T.\mathrm{prime}\ v = p\}} \dim_{\mathbb{C}}(E_v)\,dv \;=\; (\log p) \cdot (P.\mathrm{roots}\ p).\mathrm{count}\ \omega.$$
@@ -362,40 +362,47 @@ Now we have a `JordanBlock Φ a (d * r) n c` on a module $C_k$ with $\log |C_k| 
    $$\underbrace{d r B.\mathrm{unit} - d r (b \varepsilon' \deg H)}_{>\; \frac{1}{2} d r B.\mathrm{unit}} \;-\; \underbrace{r^2 (B.\mathrm{unit} - \deg D_b)}_{<\; \gamma \log 2} \;+\; \gamma \log 2 \;\le\; \frac{1}{2} d r B.\mathrm{unit},$$
    which is strictly impossible! Thus $\dim_{\mathbb{C}} W_v \ge d + 1$.
 
-### 3.3 Worked finite-box numerical toy calculation (carrying every constant and both strict inequalities)
+### 3.3 Worked finite-box numerical illustration of the `StrictInequality.lean:28–67` equations
 
-> **Toy simplification notice:** To make all constants transparent without constructing a live `FiltrationCone` model $E$, we evaluate the **exact Lean inequalities** from `StrictInequality.lean` and `DimensionCountsHiddenNumberProblem.lean` on concrete numbers over a toy totally complex quadratic base $B.E = \mathbb{Q}(i)$ (one infinite place $\iota$, so $\deg D = 2 D(\iota)$), with $\ell = 5$, $B.\varpi = 2 + i$ (norm $5$, so $B.\mathrm{unit} = \log 5 \approx 1.60944$), rank $r = 2$, block dimension $d = 2$, weight $w = 0$ ($\Delta = 0$, $a = 1$), and $2 \times 2$ Jordan block $\Phi = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ ($n = 0$, $c = 1$, $\Theta = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$). We substitute the normalized linear functional $\mathrm{len}\ E(x) \equiv x$ (modeling $k^{-1} E.\mathrm{dim}$ as $k \to \infty$, ignoring $o(1)$ `s.scale.Small` terms). **This is a numerical verification of the counting-engine inequalities and constant budget, not a construction of the global tower `T`.**
+> **Illustration vs. live tower model:** This section instantiates the **exact source margin and parameter equations** of `HasMargin.fits_of_margin₂` and `exists_middle_shape_and_ladder` ([`StrictInequality.lean:21-75`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/StrictInequality.lean#L21-L75)) on concrete numbers over the totally complex quadratic base $B.E = \mathbb{Q}(i)$ (one infinite place $\iota$, so $\deg D = 2 D(\iota)$), with $\ell = 5$, $B.\varpi = 2 + i$ (norm $5$, so $B.\mathrm{unit} = B := \log 5 \approx 1.609438$), rank $r = 2$ ($t = r^2 = 4$), block dimension $d = 2$, weight $w = 0$ ($\Delta = 0$, $a = 1$), and $2 \times 2$ Jordan block $\Phi = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ ($n = 0$, $c = 1$, $\Theta = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$). As a numerical illustration of the constant budget, we evaluate the linear functional via $\mathrm{len}\ E(x) \equiv x$ (modeling $k^{-1} E.\mathrm{dim}$ as $k \to \infty$ and suppressing $o(1)$ `s.scale.Small` terms). **This verifies the exact margin, exponent, and inequality equations from the source; it does not construct a live `FiltrationCone` model $E$ or global tower $T$** (for those, see [GLN-TOWER-FOUNDATIONS.md](./GLN-TOWER-FOUNDATIONS.md)).
 
-1. **Parameters & middle box $D_0$:**
-   - $B.\mathrm{unit} = \log 5 \approx 1.60944$; $d = 2$, $r = 2$, so $s = r^2 = 4$, $d r = 4$, and the half-space benchmark is
-     $$\frac{1}{2} d r B.\mathrm{unit} \;=\; 2 \log 5 \;\approx\; 3.21888.$$
-   - Middle box $D_0(\iota) = \frac{1}{4}\log 5$, so $\deg D_0 = 2 D_0(\iota) = \frac{1}{2} \log 5 \approx 0.80472$.
-   - Set $h = \frac{1}{2}\log 5$, so $H(\iota) = h$ and $\deg H = 2h = \log 5 = B.\mathrm{unit}$.
-   - Choose the Jordan shrinking rate **$\varepsilon = \frac{1}{4}$**. Then $\varepsilon \deg H = \frac{1}{4} \log 5$, the shrunk box $D_0 - \varepsilon H$ has degree $\frac{1}{4} \log 5 > 0$, and the relative rate is
-     $$\gamma \;=\; \frac{\varepsilon \deg H}{B.\mathrm{unit}} \;=\; \frac{1}{4} \;\in\; \Bigl(0, \frac{1}{2}\Bigr).$$
-   - The **strict Jordan deficit** is:
-     $$t \;=\; \gamma \log 2 \;=\; \frac{1}{4} \log 2 \;\approx\; 0.17329.$$
-     *(Check finite-module level $k = 100$: $e_1 = 50$, $e_2 = 75$, $e_2 + c = 76 \le 100$. On $C_{100} = M_2(\mathbb{Z}/5^{100}\mathbb{Z})$, $\log|\mathrm{im}(5^{50}\Theta)| - \log|\mathrm{im}(5^{75}\Theta)| = 2(50 - 25)\log 5 = 50 \log 5 \approx 80.47$, far exceeding the conservative lower bound $k \cdot \gamma \log 2 = 25 \log 2 \approx 17.33$ from `log_card_add_le`!)*
+1. **Source parameters (`StrictInequality.lean:34-48`):**
+   - Set $B := B.\mathrm{unit} = \log 5 \approx 1.609438$, $H(\iota) = \frac{1}{2}\log 5$ (so $\deg H = 2 H(\iota) = B$), and $Q := 2 B \approx 3.218876$ (satisfying $B < Q$, $|\deg \Delta| = 0 \le Q$, $\deg H = B \le Q$, and $\sigma.\mathrm{room}\cdot B \le Q$ for $\sigma.\mathrm{room} = 2$).
+   - Following `StrictInequality.lean:40` ($\varepsilon \cdot (4Q) = B$):
+     $$\varepsilon \;=\; \frac{B}{4 Q} \;=\; \frac{1}{8} \;=\; 0.125.$$
+   - Following `StrictInequality.lean:41` ($\delta = \frac{\varepsilon \deg H}{B}\log 2$):
+     $$\delta \;=\; \frac{1}{8}\log 2 \;\approx\; 0.086643.$$
+   - Following `StrictInequality.lean:42` (`exists_lt_nsmul`: $t Q B < b \cdot (\delta \deg H)$ with $t = r^2 = 4$):
+     $$b \;>\; \frac{t Q B}{\delta \deg H} \;=\; \frac{4(2B)B}{(\frac{1}{8}\log 2)B} \;=\; 64 \log_2 5 \;\approx\; 148.6034.$$
+     Choose **$b = 200$** rungs!
+   - Following `StrictInequality.lean:45` ($\varepsilon' \cdot (b \deg H + 2Q) = B / 2$):
+     $$\varepsilon' \;=\; \frac{B}{2(b \deg H + 2 Q)} \;=\; \frac{B}{2(200 B + 4 B)} \;=\; \frac{1}{408} \;\approx\; 0.002451.$$
 
-2. **Choosing the ladder parameters $(\varepsilon', b)$ (`exists_middle_shape_and_ladder`):**
-   We need $b \varepsilon' \deg H < \frac{1}{2} B.\mathrm{unit}$ AND $r^2(B.\mathrm{unit} - \deg D_b) < t \approx 0.17329$.
-   - Since $r^2 = 4$, we need $B.\mathrm{unit} - \deg D_b < 0.17329 / 4 \approx 0.04332$, i.e. $\frac{B.\mathrm{unit} - \deg D_b}{B.\mathrm{unit}} < 0.0269$.
-   - Pick **$\varepsilon' = \frac{1}{50}$** and **$b = 24$** rungs!
-   - Then $b \varepsilon' \deg H = \frac{24}{50} \log 5 = 0.48 \log 5$, so:
-     - Top rung degree: $\deg D_{24} = (0.50 + 0.48)\log 5 = 0.98 \log 5 < \log 5$ (`Fits D_24` holds!).
-     - **Strict inequality #1 (rung headroom):**
-       $$d r B.\mathrm{unit} - d r (b \varepsilon' \deg H) \;=\; 4(1 - 0.48)\log 5 \;=\; 2.08 \log 5 \;\approx\; 3.34763 \;>\; 2 \log 5 \;\approx\; 3.21888!$$
-     - **Strict inequality #2 (top-rung remainder vs. Jordan deficit):**
-       $$r^2 \bigl(B.\mathrm{unit} - \deg D_{24}\bigr) \;=\; 4 (0.02 \log 5) \;=\; 0.08 \log 5 \;\approx\; 0.12876 \;<\; 0.17329 \;=\; \gamma \log 2!$$
+2. **Exact margin checks (`HasMargin (Q * η) D` and `HasMargin.fits_of_margin₂`, `StrictInequality.lean:21-32, 57-64`):**
+   - **Middle box $D_0 := \frac{1}{2}\mathrm{logs}\,B.\varpi$ ($\eta = \varepsilon = \frac{1}{8}$, $\deg D_0 = \frac{1}{2} B \approx 0.804719$):**
+     - $Q \varepsilon = \frac{1}{4} B \approx 0.402359 < \frac{1}{2} B = \deg D_0$, and $\deg D_0 + Q \varepsilon = \frac{3}{4} B \approx 1.207078 < B$, so `HasMargin (Q * ε) D_0` holds!
+     - `fits_of_margin₂` (with $\sigma.\mathrm{room} = 2$): $\deg(D_0 - \varepsilon H) = \frac{3}{8} B \approx 0.603539 > 0$; pulled-back box $\deg(D_0 - \varepsilon H + 2\varepsilon\,\mathrm{logs}\,B.\varpi) = \frac{5}{8} B \approx 1.005899 < B$; and $\sigma.\mathrm{room}\cdot\varepsilon B + \deg D_0 = \frac{3}{4} B \le B$.
+   - **All 201 ladder rungs $D_i := \frac{1}{2}\mathrm{logs}\,B.\varpi + i \varepsilon' H$ ($0 \le i \le 200$, $\eta = \varepsilon' = \frac{1}{408}$):**
+     - $Q \varepsilon' = \frac{2B}{408} = \frac{1}{204} B \approx 0.007889 < \frac{1}{2} B \le \deg D_i$;
+     - Top rung degree: $\deg D_{200} = \bigl(\frac{1}{2} + \frac{200}{408}\bigr) B = \frac{101}{102} B \approx 1.593659$, so $\deg D_{200} + Q\varepsilon' = \frac{203}{204} B \approx 1.601549 < B$; hence `HasMargin (Q * ε') D_i` holds for every $0 \le i \le 200$!
+     - **Exact top-rung gap** (`StrictInequality.lean:65`):
+       $$B - \deg D_{200} \;=\; 2 Q \varepsilon' \;=\; \frac{1}{102} B \;\approx\; 0.015779.$$
+     - **Strict remainder inequality** (`StrictInequality.lean:66-75`):
+       $$r^2 \bigl(B - \deg D_{200}\bigr) \;=\; 4 \cdot \frac{1}{102} \log 5 \;=\; \frac{2}{51} \log 5 \;\approx\; 0.063115 \;<\; 0.086643 \;=\; \delta \qquad (\text{surplus } \approx 0.023528).$$
 
-3. **The contradiction in numbers (assuming $\dim_{\mathbb{C}} W_v \le d = 2$):**
-   - **Lower bound (ladder with projection loss $\le d r \varepsilon' \deg H = 0.08 \log 5$ per rung):**
-     $$\dim(L \cap \mathrm{box}\ D_0) \;\ge\; 2.08 \log 5 - 0.08 \log 5 \;=\; 2.00 \log 5 \;\approx\; 3.21888.$$
-   - **Strict upper bound (Jordan nilpotent drop via `dim_le_of_jordanBlock`):**
-     $$\dim(L \cap \mathrm{box}\ D_0) \;\le\; 2.00 \log 5 - \frac{1}{4}\log 2 \;\approx\; 3.21888 - 0.17329 \;=\; 3.04559.$$
-   - **Collision:** $3.21888 \le \dim(L \cap \mathrm{box}\ D_0) \le 3.04559$, a contradiction by a strict margin of **$0.17329$** (and in fact $3.34763 - 0.12876 = 3.21888 > 3.04559$)!
-   - **Check the scalar semisimple control ($\Phi = I_2$, $\Theta = 0$):** With $\Theta = 0$, the Jordan deficit $\gamma \log 2$ disappears ($0$ instead of $0.17329$), and the upper bound becomes $\dim(L \cap \mathrm{box}\ D_0) \le 3.21888$, which is **consistent** with the lower bound $3.21888$!
-   - **Check what happens when $\dim_{\mathbb{C}} W_v = 3 = d + 1$:** Each rung now loses $(d+1) r \varepsilon' \deg H = 6 (0.02 \log 5) = 0.12 \log 5$, so across $24$ rungs the lower bound drops to $(4 - 2.88 - 0.08)\log 5 = 1.04 \log 5 \approx 1.6738 \le 3.04559$, completely **consistent**!
+3. **Finite-module exponents (`DimensionCountsHiddenNumberProblem.lean:162-217`, `FiniteModuleOrders.lean:47-56`):**
+   - Here $\gamma = \frac{\varepsilon \deg H}{B} = \frac{1}{8} \in (0, \frac{1}{2})$. At precision $k = 100$:
+     $$e_1 = \lceil 100 / 2 \rceil = 50, \qquad e_2 = 50 + \lceil 100 / 8 \rceil = 63, \qquad e_2 + c = 64 \le 100.$$
+   - On $C_{100} = M_2(\mathbb{Z}/5^{100}\mathbb{Z})$, the exact drop $\log|\mathrm{im}(5^{50}\Theta)| - \log|\mathrm{im}(5^{63}\Theta)| = 2(63 - 50)\log 5 = 26 \log 5 \approx 41.8454$ comfortably exceeds the conservative `log_card_add_le` lower bound $\lceil \gamma k \rceil \log 2 = 13 \log 2 \approx 9.0109$.
+
+4. **Final comparison (assuming $\dim_{\mathbb{C}} W_v \le d = 2$):**
+   - The half-space benchmark is $\frac{1}{2} d r B = 2 \log 5 \approx 3.218876$.
+   - **Ladder lower bound:** After $200$ rungs (total projection loss $\le d r (b \varepsilon' \deg H) = 4 \cdot \frac{200}{408} B$), we have $d r B - d r (b \varepsilon' \deg H) = \bigl(2 + \frac{2}{51}\bigr)\log 5 \approx 3.281991 > 2 \log 5$; subtracting the top-rung remainder $r^2(B - \deg D_{200}) = \frac{2}{51}\log 5 \approx 0.063115$ yields
+     $$\dim(L \cap \mathrm{box}\ D_0) \;\ge\; 2\log 5 \;\approx\; 3.218876 \qquad \Bigl(\text{and even after dropping } d r(2 Q \varepsilon') > 0 \text{ as in Lean: } \ge 2\log 5 - \frac{2}{51}\log 5 \approx 3.155761\Bigr).$$
+   - **Strict Jordan upper bound (`dim_le_of_jordanBlock`):**
+     $$\dim(L \cap \mathrm{box}\ D_0) \;\le\; 2 \log 5 - \delta \;=\; 2 \log 5 - \frac{1}{8}\log 2 \;\approx\; 3.132232.$$
+   - **Collision:** $3.218876 \ge 3.155761 > 3.132232$, contradiction!
+   - **Controls:** For the scalar semisimple matrix $\Phi = I_2$ ($\Theta = 0$), $\delta$ vanishes and the upper bound relaxes to $3.218876$, consistent with the lower bound. For $\dim_{\mathbb{C}} W_v = d + 1 = 3$, the $200$-rung projection loss grows to $6 \cdot \frac{200}{408} B \approx 4.733641$, dropping the lower bound to $1.640996 \le 3.132232$, completely consistent!
 
 ### 3.4 Why the local Jordan block alone cannot create the extra complex dimension, and how the global conductor and Euler-factor count close the contradiction
 
@@ -427,9 +434,9 @@ A careful reader should keep the local and global forces strictly separated:
 
 ---
 
-## 5. Final List of Genuinely Opaque Inputs (Still Unproved in This Reconstruction)
+## 5. Final List of Genuinely Opaque Inputs (Reconstructed in `GLN-TOWER-FOUNDATIONS.md`)
 
-While this chapter reconstructs all five gaps of [GLN-TOWER-LOCAL-BOUNDS.md (§5.2)](./GLN-TOWER-LOCAL-BOUNDS.md#52-exact-deeper-lemmas-still-not-unpacked-here) — completely unpacking the scalar and Jordan counting engines (`Count.lean`, `Shrinking.lean`, `BoxGroups.lean`, `Multiplicity.lean`, `StrictInequality.lean`, `NilpotentPartInBox.lean`, `DimensionCountsHiddenNumberProblem.lean`, `FiniteModuleOrders.lean`), the tower assembly (`TowerOfCurves.lean`, `ListTower.lean`), the conductor/Cesàro reduction (`Parameters/Conductor.lean`, `WeilKernel.lean`, `Eigenspace.lean`), and the away-from-$\ell$ period construction (`ConstantPeriod.lean`) — **six genuinely opaque foundational engines** sit one layer deeper and are NOT reconstructed here:
+While this chapter reconstructs all five gaps of [GLN-TOWER-LOCAL-BOUNDS.md (§5.2)](./GLN-TOWER-LOCAL-BOUNDS.md#52-exact-deeper-lemmas-still-not-unpacked-here) — completely unpacking the scalar and Jordan counting engines (`Count.lean`, `Shrinking.lean`, `BoxGroups.lean`, `Multiplicity.lean`, `StrictInequality.lean`, `NilpotentPartInBox.lean`, `DimensionCountsHiddenNumberProblem.lean`, `FiniteModuleOrders.lean`), the tower assembly (`TowerOfCurves.lean`, `ListTower.lean`), the conductor/Cesàro reduction (`Parameters/Conductor.lean`, `WeilKernel.lean`, `Eigenspace.lean`), and the away-from-$\ell$ period construction (`ConstantPeriod.lean`) — **six foundational engines** sit one layer deeper (unpacked end-to-end in the companion referee chapter [GLN-TOWER-FOUNDATIONS.md](./GLN-TOWER-FOUNDATIONS.md)):
 
 1. **Existence of the initial Gaussian/adelic model tower (`Model.nonempty_tower`, `T.exists_realises`, `T.exists_isGood_towerReading` consumed at [`Model/Main.lean:6-14`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Model/Main.lean#L6-L14)):**
    - *Exact statement:* Supplies the initial `Ground Λ`, `Registers G`, `Places Λ`, and `G.ReceivesAll V` (and `KeepsRegisters` in `Windows/FirstGround.lean:64`).
