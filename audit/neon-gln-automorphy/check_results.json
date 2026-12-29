@@ -1,0 +1,15 @@
+{
+  "pinned_base": "9924a353b78b2920c20fdf585ae0e302d6206451",
+  "base_is_ancestor": true,
+  "challenge_vs_results_statement_parity": true,
+  "citations_checked": 66,
+  "citation_errors": [],
+  "transitive_local_modules_in_cone": 73032,
+  "forbidden_token_hits": {
+    "opaque": [
+      "GaussianModel/FiniteCovers/Algebraicity/Noise/LocalReductions.lean:257: opaque Ground.reduced (W : Ground G) (I : Index) : Local W I",
+      "GaussianModel/FiniteCovers/Algebraicity/TameNumbers/OrderedField.lean:141: opaque numbers : I.Numbers"
+    ]
+  },
+  "custom_topological_space_hits": []
+}
