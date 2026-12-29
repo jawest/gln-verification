@@ -771,6 +771,8 @@ At each sufficiently large finite representation level, the proof constructs a n
 
 The present argument does not supply an effective common convergence rate simultaneously over all division fields.
 
+[Continuation: why a thin divisor detects the Harder–Narasimhan step](GLN-THIN-DIVISOR.md).
+
 ## 11. What remains to be reconstructed
 
 The structural role of the Riemann–Roch theorem is now explicit. The proof compares the loss of normalized section dimension with the loss of slope excess, obtains an exact identity, and identifies this quantity as the limit of a scalar observable of prime-dependent filtrations.
