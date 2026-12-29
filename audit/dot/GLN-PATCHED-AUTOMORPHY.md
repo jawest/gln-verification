@@ -332,6 +332,8 @@ Sources: [AutomorphicPoints.lean, lines 22–30](https://github.com/constantterm
 
 ## 8. Simultaneous transfer across the field tower
 
+[Companion chapter: counting auxiliary forms and obtaining simultaneous transfer](GLN-AUXILIARY-COUNT.md).
+
 The eventual application needs compatible automorphic data over several fields.
 
 The proportion argument begins with a ground field, chooses a suitable auxiliary extension and prime, and constructs a tower in which the counting theorem supplies many eligible Galois representations. The construction imposes common conditions on these representations, including the local conditions needed by automorphy lifting.
