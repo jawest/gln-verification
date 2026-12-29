@@ -263,6 +263,8 @@ It completes the descent once the induced automorphy statements and the inner-pr
 
 ## 6. Where the patched automorphic construction enters
 
+[Companion chapter: from patched Hecke occurrence to cuspidal automorphy](GLN-PATCHED-AUTOMORPHY.md).
+
 The previous section used induction, base change and tensor-product operations over arbitrary number fields. Establishing that generality is a separate, substantial part of the proof.
 
 The dependency runs through
