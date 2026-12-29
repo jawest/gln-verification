@@ -141,7 +141,7 @@ See [AlmostAllPlaces.lean:10–24](https://github.com/jawest/gln-verification/bl
 
 ### 4.3. Construct an adic companion
 
-[Chapter 4A: the cover-to-companion construction](https://github.com/jawest/gln-verification/blob/a713c2240327d4e432fe3849e4060f7874bcbec0/audit/neon-gln-automorphy/COVER-COMPANIONS.md) is a separate source reconstruction, including the exact translate-basis and Frobenius-power arguments.
+[Chapter 4A: the cover-to-companion construction](https://github.com/jawest/gln-verification/blob/519dca19ba9f0d0a3cf91ed569279f3203b4eac2/audit/neon-gln-automorphy/COVER-COMPANIONS.md) is a separate source reconstruction, including the exact translate-basis and Frobenius-power arguments.
 
 This is one of the principal original constructions requiring a full expanded exposition.
 
@@ -164,7 +164,7 @@ The difficult issue here is the production of the arithmetic character pieces in
 
 ### 4.4. Recover irreducibility and the de Rham condition
 
-[Chapter 4B: the geometric upgrade](https://github.com/jawest/gln-verification/blob/a713c2240327d4e432fe3849e4060f7874bcbec0/audit/neon-gln-automorphy/GEOMETRIC-UPGRADE.md) is a companion draft, tracing the global arithmetic-to-de-Rham input and the reverse-automorphy step. These links point to the review branch’s pinned revision, not to merged or rechecked source.
+[Chapter 4B: the geometric upgrade](https://github.com/jawest/gln-verification/blob/519dca19ba9f0d0a3cf91ed569279f3203b4eac2/audit/neon-gln-automorphy/GEOMETRIC-UPGRADE.md) is a companion draft, tracing the global arithmetic-to-de-Rham input and the reverse-automorphy step. The [local-to-global contradiction appendix](https://github.com/jawest/gln-verification/blob/519dca19ba9f0d0a3cf91ed569279f3203b4eac2/audit/neon-gln-automorphy/DE-RHAM-CONTRADICTION.md) details the normalized pairing bounds. These links point to the review branch’s pinned revision, not to merged or rechecked source.
 
 Having constructed an adic realization, the proof must still establish geometricity and irreducibility in the formulation of the theorem.
 
