@@ -485,4 +485,4 @@ $$
 
 That is the normalization required by reciprocity. The source performs this final adjustment in [AutomorphicToGalois/Main.lean:27–44](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/AllWeights/GaloisRepresentations/AutomorphicToGalois/Main.lean#L27-L44).
 
-**Next chapter:** *From de Rham period coefficients to polynomial-size Frobenius traces*. Its scope should be the division-field models, the moving-family estimates, the construction of `Rep.HasCurves` and the deduction of `SizesLE`.
+**Next chapter:** [From de Rham periods to polynomial-size descriptions of Frobenius traces](GLN-DE-RHAM-SIZE.md). Its scope should be the division-field models, the moving-family estimates, the construction of `Rep.HasCurves` and the deduction of `SizesLE`.
