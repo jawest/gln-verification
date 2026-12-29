@@ -4,7 +4,7 @@
 > - **Part I:** How the pinned codebase proves the local weight–monodromy eigenspace upper bound $|\sigma(\alpha)|^2 \le (q^{-\deg g})^{w + k}$ on $\ker(V.N^{k+1})$ — separately **away from $\ell$** and **above $\ell$** — and how that bound combines with negative-degree traces and temperedness in `isParameterOf_of_bound` to recover the nilpotent monodromy operator $N$.
 > - **Part II:** How `FrobeniusSemisimplicity/Main.lean` and `Criterion.lean` eliminate the local Frobenius unipotent factor $u$ (without eliminating $N$) from global irreducibility via `Embeds F M`, `once`, Chevalley tensor semisimplicity, and a central-eigenvalue strict-inequality contradiction, and how direct sums extend this to globally semisimple input.
 >
-> **Scope boundaries:** Kept strictly separate from the global existence / moving-family / digit-spread manuscript and from the local de Rham construction ([LOCAL-DE-RHAM-PROOF-GUIDE.md](./LOCAL-DE-RHAM-PROOF-GUIDE.md)).
+> **Scope boundaries:** Kept strictly separate from the global existence / moving-family / digit-spread manuscript and from the local de Rham construction ([LOCAL-DE-RHAM-PROOF-GUIDE.md](./LOCAL-DE-RHAM-PROOF-GUIDE.md)). The deeper common arithmetic tower engine behind the base eigenvalue bounds (`Local.eigenvalueBound`, `Periods.exists_isFrobeniusEigenperiod`) and strict-inequality contradiction (`isStrict_away`, `isStrict_above`, `T.le_count`) is reconstructed in [GLN-TOWER-LOCAL-BOUNDS.md](./GLN-TOWER-LOCAL-BOUNDS.md).
 >
 > **Pinned upstream commit:** `constantterm/gln` at [`9924a353b78b2920c20fdf585ae0e302d6206451`](https://github.com/jawest/gln-verification/tree/9924a353b78b2920c20fdf585ae0e302d6206451) (all source links below point to this commit in `jawest/gln-verification`).
 
@@ -34,7 +34,7 @@ Then:
 3. **Exact Frobenius eigenvector in the tensor square:** Because $\Phi(N^a v) = Q^{-a} \alpha (N^a v)$ and $a + b = i$ on every summand,
    $$\Phi B \Phi^T \;=\; (Q^{-i} \alpha^2) \, B \quad \Longleftrightarrow \quad (\Phi \otimes \Phi)\,\mathrm{vec}(B) \;=\; (Q^{-i} \alpha^2)\,\mathrm{vec}(B).$$
 
-**Why this reduces $\ker(N^{j})$ to $\ker(N)$:** By induction on $j$ (if $N^{j-1} v = 0$, the induction hypothesis already gives the tighter bound $w + j - 2 \le w + j - 1$), we may assume $N^{i+1} v = 0$ and $N^i v \neq 0$ with $i = j - 1$. Passing from $\rho$ (weight $w$) to $\rho \otimes \rho$ (weight $2w$) turns $v \in \ker(N^{i+1})$ into a nonzero vector $\mathrm{vec}(B)$ killed on the nose by $N_{\otimes 2}$ (inertia-invariant away from $\ell$, horizontal for $\partial$ above $\ell$). Any $k = 0$ bound on weight-$2w$ representations therefore gives
+**Why this reduces $\ker(N^{j})$ to $\ker(N)$:** By induction on $j$ (if $N^{j-1} v = 0$, the induction hypothesis already gives the tighter bound $w + j - 2 \le w + j - 1$), we may assume $N^{i+1} v = 0$ and $N^i v \neq 0$ with $i = j - 1$. Passing from $\rho$ (weight $w$) to $\rho \otimes \rho$ (weight $2w$) turns $v \in \ker(N^{i+1})$ into a nonzero vector $\mathrm{vec}(B)$ killed on the nose by $N_{\otimes 2}$ (fixed by an open subgroup of inertia away from $\ell$, horizontal for $\partial$ above $\ell$ — full inertia invariance away from $\ell$ is obtained only after the separate normal-subgroup induction reduction in §1.2). Any $k = 0$ bound on weight-$2w$ representations therefore gives
 $$\bigl|\sigma(Q^{-i} \alpha^2)\bigr|^2 \;\le\; Q^{2w} \quad \Longleftrightarrow \quad Q^{-2i} |\sigma(\alpha)|^4 \;\le\; Q^{2w} \quad \Longleftrightarrow \quad |\sigma(\alpha)|^2 \;\le\; Q^{w + i} \;=\; Q^{w + j - 1}!$$
 
 ---
@@ -54,9 +54,9 @@ In `AwayFromEll.lean:60-91`, the weight–monodromy upper bound is **not** a bla
 
 #### Proof chain (separating proved steps from the imported core)
 
-1. **Deligne reduction to inertia-fixed vector in $\rho \otimes \rho$ (`Setting.upper`, [`Purity.lean:61-76`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Monodromy/Purity.lean#L61-L76)):** Apply `Shifts.exists_square` to get $B \neq 0$ with $B N^T = -N B$ and $\rho(\sigma^{-1}) B \rho(\sigma^{-1})^T = (q^f)^{-j} \alpha^2 B$. On small inertia elements $a \in I_{\mathfrak{Q}}$ where $\rho(a) = \exp(c N)$ (`hN.eventually`), `semiconjBy_exp` translates $B N^T = -N B$ into
+1. **Deligne reduction to a vector fixed by an open subgroup of inertia in $\rho \otimes \rho$ (`Setting.upper`, [`Purity.lean:61-76`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Monodromy/Purity.lean#L61-L76)):** Apply `Shifts.exists_square` to get $B \neq 0$ with $B N^T = -N B$ and $\rho(\sigma^{-1}) B \rho(\sigma^{-1})^T = (q^f)^{-j} \alpha^2 B$. On small inertia elements $a \in I_{\mathfrak{Q}}$ where $\rho(a) = \exp(c N)$ (`hN.eventually`), `semiconjBy_exp` translates $B N^T = -N B$ into
    $$\rho(a)\, B\, \rho(a)^T \;=\; \exp(c N)\, B\, \exp(c N)^T \;=\; \exp(c N)\, \exp(-c N)\, B \;=\; B.$$
-   Hence $\mathrm{vec}(B)$ is **fixed by an open subgroup of $I_{\mathfrak{Q}}$** inside the arithmetic weight-$2w$ representation `square ρ` (`ar.square`).
+   Hence $\mathrm{vec}(B)$ is **fixed by an open subgroup of inertia $I_{\mathfrak{Q}}$** inside the arithmetic weight-$2w$ representation `square ρ` (`ar.square`) — not yet by all of $I_{\mathfrak{Q}}$ until the next step.
 2. **Reduction to an irreducible $G_{\mathbb{Q}}$-representation at degree $1$ (`Setting.isSmall` $\leftarrow$ `of_normal` $\leftarrow$ `of_degree` $\leftarrow$ `of_representation`, [`Monodromy/Induction.lean:47-140`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Monodromy/Induction.lean#L47-L140)):**
    - Pass to an open normal subgroup $U \trianglelefteq G_{\mathbb{Q}}$ on which inertia fixes $\mathrm{vec}(B)$ identically, and induce (`of_normal`, lines 94–140) from $U$ to $G_{\mathbb{Q}}$ using an explicitly supported function $F(u \iota) = \rho(u) v$ on $U \cdot I_{\mathfrak{Q}}$ (zero outside $U \cdot I_{\mathfrak{Q}}$), preserving `IsArithmetic bad ⊤ (2w)`.
    - Extract a degree-$1$ eigenvector $\beta$ with $\beta^f = \alpha'$ (`of_degree`, lines 73–92) and apply `isSmall_pow` (`IsSmall (a^m) (α^m) ↔ IsSmall a α`, lines 16–18).
@@ -238,19 +238,21 @@ $$V_{\mathrm{St}}.\,N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \neq 0 \qqu
 - **Hypotheses that DO NOT rule out $V_{\mathrm{ss}}$:** cofinite good-prime matching (`Matching`), exact trace equality on all of $W_v$ (`parameterTrace_eq_of_deg_neg`, since $\mathrm{tr}\,V_{\mathrm{St}}.\rho = \mathrm{tr}\,V_{\mathrm{ss}}.\rho$), supercuspidal-support equality, and Frobenius semisimplicity (both $V_{\mathrm{St}}$ and $V_{\mathrm{ss}}$ are Frobenius-semisimple!).
 - **Hypotheses that DO rule out $V_{\mathrm{ss}}$:** the **local weight–monodromy upper bound** (`Setting.upper` / `PeriodBasis.norm_sq_le`) together with **temperedness** of $\varphi_{\mathrm{St}}$ in `isParameterOf_of_bound`: on $V_{\mathrm{ss}}$, $e_1 \in \ker(N^1)$ already has eigenvalue $q$, violating the $k = 0$ bound $|q|^2 \le q^{1+0}$ (giving shifted center $-1/2 < 0$).
 
-### 3.2 Contrasting Example 2 — Same Frobenius-semisimplified WD object, nontrivial Frobenius unipotent factor $u \neq 1$
+### 3.2 Contrasting Example 2 (Local Control) — Same Frobenius-semisimplified WD object, nontrivial Frobenius unipotent factor $u \neq 1$
 
-Fix weight $w = 0$ (or any even $w$, scaling $\Phi$ by $q^{w/2}$), $v \nmid \ell$, and compare two $2$-dimensional unramified-inertia ($V.\rho|_{I_v} = I_2$, $N = 0$) WD representations with **identical Frobenius-semisimplification** $V^{\mathrm{ss}}$ ($\Phi^{\mathrm{ss}} = I_2$, $N = 0$):
+> **Scope note:** This is a **strictly local control** on Weil–Deligne representations of $W_{F_v}$; it does not construct a global geometric Galois representation with this local behavior.
+
+Fix weight $w = 0$ (or any even $w$, scaling $\Phi$ by $q^{w/2}$), $v \nmid \ell$, and compare two $2$-dimensional unramified-inertia ($V.\rho|_{I_v} = I_2$, $N = 0$) local WD representations with **identical Frobenius-semisimplification** $V^{\mathrm{ss}}$ ($\Phi^{\mathrm{ss}} = I_2$, $N = 0$):
 $$V_{\mathrm{unip}}.\,\rho(\Phi) \;=\; \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \;=\; I_2 \cdot u \quad \bigl(u = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} \neq I_2,\; \nu = u - I_2 = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}\bigr) \qquad \text{vs.} \qquad V_{\mathrm{ss}}.\,\rho(\Phi) \;=\; I_2 \quad (u = I_2).$$
-*(Equivalently, tensoring both with Steinberg $V_{\mathrm{St}}$ gives a $4$-dimensional example with **$N = I_2 \otimes N_{\mathrm{St}} \neq 0$** where $u \otimes I_2$ commutes with $N$ and both share the exact same `par` and same $N$!)*
+*(Equivalently, tensoring both with Steinberg $V_{\mathrm{St}}$ gives a $4$-dimensional local control with **$N = I_2 \otimes N_{\mathrm{St}} \neq 0$** where $u \otimes I_2$ commutes with $N$ and both share the exact same `par` and same $N$!)*
 
 Check the exact objects from Part II on $V_{\mathrm{unip}}$:
-- **Both have identical `par`, identical $N$, identical $W_v$-traces, AND both satisfy `WeightMonodromy₂.IsPure`!** (Crucial check: `weightPart` uses **generalized** eigenspaces `maxGenEigenspace`, so $W_0(V_{\mathrm{unip}}) = \overline{\mathbb{Q}}_\ell^2$ and $N^0 = \mathrm{id}$ is an isomorphism!)
+- **Both local representations have identical `par`, identical $N$, identical $W_v$-traces, AND both satisfy `WeightMonodromy₂.IsPure`!** (Crucial check: `weightPart` uses **generalized** eigenspaces `maxGenEigenspace`, so $W_0(V_{\mathrm{unip}}) = \overline{\mathbb{Q}}_\ell^2$ and $N^0 = \mathrm{id}$ is an isomorphism!)
 - **What `PrimitiveVectors` + `once` detect on $V_{\mathrm{unip}}$:** Take $j = 0$, $v = e_2$ ($\nu e_2 = e_1 \neq 0$), $g = e_1^T$, giving $z = v g^T = e_{21} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} \in Z$ with $\mathrm{tr}(\nu z) = 1 \neq 0$. Meanwhile, on $x = e_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \in Z$:
   $$T(e_{11}) \;=\; \Phi e_{11} \Phi^{-1} - e_{11} \;=\; \begin{pmatrix} 0 & -1 \\ 0 & 0 \end{pmatrix} = -e_{12} \;\neq\; 0, \qquad T^2(e_{11}) \;=\; T(-e_{12}) \;=\; 0,$$
-  exhibiting an explicit violation of `once`!
-- **Hypotheses that DO NOT rule out $V_{\mathrm{unip}}$:** cofinite `Matching`, `IsParameterOf` / `V.par` equality, `V.Semisimplifies` (`IsoAfter ι u`), `WeightMonodromy₂.IsPure`, and **even global geometricity + purity without semisimplicity** (a nontrivial globally unramified $\mathbb{Z}_\ell$-extension $0 \to 1 \to \rho \to 1 \to 0$ splitting locally at $\ell$ is geometric, de Rham, and pure of weight $0$, yet realizes $V_{\mathrm{unip}}$ at any inert prime $p$!).
-- **Hypotheses that DO rule out $V_{\mathrm{unip}}$:** **global semisimplicity** (reducing to irreducible summands via `Assembly.lean`), which enables `Embeds F M` + Chevalley decomposition of $\mathrm{End}(R)(w)$ + `CentralEigenvalue.mulVec_eq_zero` (`once`), forcing $u = I_2$ (`V.IsoAfter ι 1 U`).
+  exhibiting an explicit local violation of `once`!
+- **Local hypotheses that DO NOT rule out $V_{\mathrm{unip}}$:** cofinite `Matching`, `IsParameterOf` / `V.par` equality, `V.Semisimplifies` (`IsoAfter ι u`), and local `WeightMonodromy₂.IsPure` — none of these local conditions alone forbids $u \neq I_2$.
+- **Global hypothesis that DOES rule out $V_{\mathrm{unip}}$ in the Lean proof:** **global semisimplicity** of the geometric representation $\rho$ (reducing to irreducible summands via `Assembly.lean`), which supplies `Embeds F M` + Chevalley decomposition of $\mathrm{End}(R)(w)$ + `CentralEigenvalue.mulVec_eq_zero` (`once`), forcing $u = I_2$ (`V.IsoAfter ι 1 U`). (Whether a non-semisimple global geometric representation can realize $V_{\mathrm{unip}}$ at some place is not settled by this local control — in Lean, `Place.IsCompatible.pure` proves only `V.Semisimplifies`, not `u = 1`, without semisimplicity.)
 
 ---
 
@@ -265,7 +267,7 @@ Check the exact objects from Part II on $V_{\mathrm{unip}}$:
         ▼                                          ▼
    Setting.upper (Monodromy/Purity.lean)      PeriodBasis.norm_sq_le (AtEll/Purity.lean)
         │  Shifts.exists_square (Deligne.lean: B = ∑ (-1)^a (N^a v)(N^b v)^T)
-        ├─► B N^T = -N B ⇒ inertia-fixed           ├─► B N^T = -N B ⇒ Leibniz flat (der ℓ = 0)
+        ├─► B N^T = -N B ⇒ open subgrp of I_q      ├─► B N^T = -N B ⇒ Leibniz flat (der ℓ = 0)
         ▼                                          ▼
    Induction.lean (normal → deg 1 → irred)    AtEll/EigenvalueBound.lean (t^N → readMax → B_max)
         ▼                                          ▼
@@ -317,8 +319,10 @@ Check the exact objects from Part II on $V_{\mathrm{unip}}$:
 
 ---
 
-### 3.5 First hard imported theorem still unexplained in each part
+### 3.5 Next-layer tower theorems (now unpacked in [GLN-TOWER-LOCAL-BOUNDS.md](./GLN-TOWER-LOCAL-BOUNDS.md))
+
+The three hard inputs flagged below are reconstructed one full proof layer deeper in [GLN-TOWER-LOCAL-BOUNDS.md](./GLN-TOWER-LOCAL-BOUNDS.md):
 
 - **Part I (away from $\ell$):** `Local.eigenvalueBound` ([`Local/Transport/Eigenvalue.lean:9-23`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Transport/Eigenvalue.lean#L9-L23)) — why the global Galois tower `T` and far-box integral forms (`form.nonempty_farBoxes`, `Z.exists_integer`) force every $I_{\mathfrak{Q}}$-fixed Frobenius eigenvalue $\alpha$ of an irreducible arithmetic $G_{\mathbb{Q}}$-representation of weight $W$ to be an algebraic integer with $|e(\alpha)|^2 \le q^W$.
-- **Part I (above $\ell$):** `Periods.exists_isFrobeniusEigenperiod` + `period.isBounded` ([`AtEll/EigenvalueBound.lean:52-57`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/AtEll/EigenvalueBound.lean#L52-L57), sourced from `Local/Periods/FrobeniusBound.lean`) — the $B_{\max}$-period analogue of the same global tower/height bound for flat Frobenius eigenperiods of arithmetic de Rham $G_{\mathbb{Q}}$-representations.
+- **Part I (above $\ell$):** `Periods.exists_isFrobeniusEigenperiod` + `period.isBounded` ([`AtEll/EigenvalueBound.lean:52-57`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/Local/Parameters/AtEll/EigenvalueBound.lean#L52-L57), sourced from `Local/Periods/FrobeniusBound.lean`) — the $B_{\max}$-period analogue reducing to the **same** `Z.exists_integer` lemma via `IsSystem.hasPeriod`.
 - **Part II (Frobenius semisimplicity):** The strict-inequality tower comparison `isStrict_away` / `isStrict_above` + `T.le_count` inside `BelongsTo.mulVec_eq_zero` ([`CentralEigenvalue.lean:82-93`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/CentralEigenvalue.lean#L82-L93), [`StrictInequalityAwayFromEll.lean:15-55`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/StrictInequalityAwayFromEll.lean#L15-L55), [`StrictInequalityAtEll.lean:18-57`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/AllWeights/GaloisRepresentations/FrobeniusSemisimplicity/StrictInequalityAtEll.lean#L18-L57)) — why a nontrivial $2 \times 2$ Jordan block of $\Phi$ on a $d$-dimensional inertia-and-$N$-invariant subspace forces the realized complex local eigenspace in the Galois tower $T$ to have dimension strictly greater than $d$, contradicting the global multiplicity count `T.le_count` (together with Chevalley's theorem `Science.ChevalleyTensorSemisimple.Semisimple.tprod` splitting $R \otimes R^\vee(w)$).
