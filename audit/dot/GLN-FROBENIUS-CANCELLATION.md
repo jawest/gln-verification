@@ -781,6 +781,8 @@ This substitution is visible in [`FiniteGeneration/Main.lean:59–99`](https://g
 
 The result is precisely the cancellation clause required by `Rep.Curved`. In the later digit argument, an excessively large spread would furnish the nearly opposite marks to which this clause applies.
 
+[Continuation: counting sections by the slopes of a limiting filtration](GLN-RIEMANN-ROCH-LIMIT.md).
+
 ## 12. Boundary of the reconstruction
 
 The main numerical argument can now be followed from the opposition hypothesis through the section-space bound, the Riemann–Roch limit, the constant $10$, and the final choice $\delta=R^{-6}$.
