@@ -635,6 +635,8 @@ The residual rank contributes zero. The permitted step accounts for the remainin
 
 This is exactly the estimate inserted into the subdivision argument in [`Dimension.lean:201–215`](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Reciprocity/FontaineMazur/DeRham/Sections/RiemannRoch/Dimension.lean#L201-L215). Summing and passing to the limit recovers the comparison with slope excess used in `Dimension.val_eq`.
 
+[Continuation: from Frobenius congruence to containment of limiting sections](GLN-FROBENIUS-CONGRUENCE.md), via [fixed-divisor vanishing](GLN-FIXED-DIVISOR-VANISHING.md).
+
 ## 10. What has been reconstructed
 
 The argument now has a definite chain of mathematical implications.
