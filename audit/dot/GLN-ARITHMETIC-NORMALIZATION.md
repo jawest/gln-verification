@@ -460,7 +460,7 @@ This is an independent mathematical construction. Describing it simply as Chebot
 
 I have not filled that gap by appealing to an analogy with a familiar geometric purity theorem. Such an appeal would assume much of the conclusion being sought.
 
-This is an exposition gap identified by source review. I found no basis in the inspected declarations for calling it a missing Lean proof. The earlier reported MIT checks concern the formal challenge. I did not repeat them of the pinned challenge.
+This is an exposition gap identified by source review. I found no basis in the inspected declarations for calling it a missing Lean proof. The earlier reported MIT checks concern the formal challenge. This chapter does not independently repeat those checks.
 
 ## 11. Where the normalized system goes next
 
