@@ -180,6 +180,8 @@ These operations are explicit in [Existence.lean:14–30](https://github.com/jaw
 
 ### 5.1. Reduce to a normalized arithmetic trace
 
+[Read the companion chapter on arithmetic normalization.](GLN-ARITHMETIC-NORMALIZATION.md)
+
 Start with an irreducible geometric representation $\rho$. The proof produces integers $m,w\geq0$ and passes to
 $$
 \rho'=\rho\otimes\chi_\ell^{-m},
