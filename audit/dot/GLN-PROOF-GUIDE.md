@@ -4,6 +4,8 @@
 
 For the longer account, see the [integrated technical manuscript](GLN-RECIPROCITY-MANUSCRIPT.md), with both proof directions, the common transfer argument, local compatibility, and worked rank-one and rank-two examples.
 
+The [transfer companion](GLN-TRANSFER-COMPANION.md) follows the two weak-induction steps, removes the auxiliary character family, and traces exact induction, base change, and tensor transfer through the pinned source.
+
 The central claim is that two apparently different kinds of arithmetic data describe the same objects. On one side are representations of the absolute Galois group of a number field. On the other are automorphic representations of general linear groups. Their common language consists of characteristic polynomials at finite primes.
 
 The proof has two principal constructions. One converts automorphic eigenvalues into continuous $\ell$-adic representations through a theory of covers. The other uses automorphy lifting, auxiliary fields and descent to recover automorphic representations from Galois data. Both constructions depend on a substantial common theory of automorphic transfers.
