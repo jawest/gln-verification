@@ -1,6 +1,6 @@
 # Appendix to Chapter 4B: The Local-to-Global De Rham Contradiction (`small_source`, `small_target`, `small_test`, `final_le`)
 
-> **Appendix to:** [Chapter 4B (GEOMETRIC-UPGRADE.md)](./GEOMETRIC-UPGRADE.md).
+> **Appendix to:** [Chapter 4B (GEOMETRIC-UPGRADE.md)](./GEOMETRIC-UPGRADE.md). See [LOCAL-DE-RHAM-IDENTITY.md](./LOCAL-DE-RHAM-IDENTITY.md) for how `DeRhamLocal.loc ℓ` produces the local source/target cyclotomic dichotomy from non-admissibility.
 > **Pinned upstream commit:** `constantterm/gln` at [`9924a353b78b2920c20fdf585ae0e302d6206451`](https://github.com/jawest/gln-verification/tree/9924a353b78b2920c20fdf585ae0e302d6206451) (all source links below point to this commit in `jawest/gln-verification`).
 > **Scope:** Exact statement and algebraic mechanism of the local-to-global contradiction in [`PadicHodgeTheory/DeRham/Global/AbsolutelyIrreducible.lean:359-447`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PadicHodgeTheory/DeRham/Global/AbsolutelyIrreducible.lean#L359-L447) (`isAdmissible_leftRep`), showing how the one-sided `s.scale.Small` bounds from `small_source`, `small_target`, and `small_test` combine via `exists_move` and `final_le` to force $\varepsilon m (\log \ell) \cdot k$ to be `s.scale.Small`. Deep external ingredients are labeled explicitly as inputs rather than reconstructed by analogy.
 
