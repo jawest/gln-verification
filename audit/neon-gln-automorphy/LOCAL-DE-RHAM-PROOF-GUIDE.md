@@ -2,11 +2,12 @@
 
 > **Role in the GLₙ Reciprocity Proof Guide:** Standalone, reader-ready mathematical reconstruction of the local $p$-adic Hodge engine (`DeRhamLocal.loc p`) that feeds into [Chapter 4B (GEOMETRIC-UPGRADE.md)](./GEOMETRIC-UPGRADE.md) and [DE-RHAM-CONTRADICTION.md](./DE-RHAM-CONTRADICTION.md). Kept strictly separate from the global pairing contradiction, global Bézout / Frobenius-digit machinery, and Landau/analytic $L$-function arguments.
 >
-> **Companion Source Appendices (linked rather than duplicated here):**
+> **Companion Source Appendices & Downstream Chapters (linked rather than duplicated here):**
 > - [TATE-SEN-OVERCONVERGENCE.md](./TATE-SEN-OVERCONVERGENCE.md) — Line-by-line reconstruction of `exists_overconvergent_integral`, the initial integral invariant basis, the Tate–Sen projector on `LamInfA p`, and `TateSen.exists_descent`.
 > - [SEN-PADE-OBSTRUCTION.md](./SEN-PADE-OBSTRUCTION.md) — Detailed filtration map for `SenPolynomial.lean`, `FirstPole.lean`, `Pade.lean`, and `HighOrderPole.lean`.
 > - [PERIOD-RING-BRIDGES.md](./PERIOD-RING-BRIDGES.md) — Detailed reconstruction of both period-ring bridges: `exists_modification`, Witt truncation, and `mem_modulus` (bad branch); `PrincipalCompletion`, `DeRhamPeriodRing`, and `exists_hom_to_deRhamPeriodRingPlus` (good branch).
 > - [LOCAL-DE-RHAM-IDENTITY.md](./LOCAL-DE-RHAM-IDENTITY.md) — Quantifier order, Robba chain convolution, and `XiProduct` splitting in `LocalIdentity/Identity.lean`, `LocalIdentity/Main.lean`, and `LocalToGlobal/Main.lean`.
+> - [GLN-LOCAL-GLOBAL-COMPATIBILITY.md](./GLN-LOCAL-GLOBAL-COMPATIBILITY.md) — Downstream local–global compatibility at good, ramified, $\ell$-adic, and infinite places (including how de Rhamness feeds Fontaine's $D_{\mathrm{pst}}$ and full Weil–Deligne matching).
 >
 > **Pinned upstream commit:** `constantterm/gln` at [`9924a353b78b2920c20fdf585ae0e302d6206451`](https://github.com/jawest/gln-verification/tree/9924a353b78b2920c20fdf585ae0e302d6206451) (all source links below point to this commit in `jawest/gln-verification`).
 
@@ -250,9 +251,11 @@ After `exists_identity` solves the Robba-interval convolution using $R_{\mathrm{
    - **Low Witt coordinates ($r < K$):** since $\mathrm{tc}_r(a) \le 1$ and $0 < \mathrm{rad}\ p < 1$, we have $\mathrm{tc}_r(a) \le \mathrm{tc}_r(a)^{\mathrm{rad}\ p} \le p^{-(K - r)} \le p^{-1} = \mathrm{nrm}(\tilde{p})$, so `teichmuller_dvd` gives $[\tilde{p}] \mid \mathrm{select}(r < K,\; a)$.
    Summing the two pieces puts $a \in \langle p^K, [\tilde{p}] \rangle = \mathrm{modulus}\ p\ K$!
 
-### 4.3 Worked Control #2: Exact Numerically Consistent Filtration & Modulus Budget
+### 4.3 Worked Control #2: Budget Consistency Check for the Filtration and Modulus Inequalities
 
-To verify every exponent inequality in `exists_modification`, `localIdentity` ([`LocalIdentity/Main.lean:18-52`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PadicHodgeTheory/DeRham/LocalIdentity/Main.lean#L18-L52)), and `loc` ([`LocalToGlobal/Main.lean:28-97`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PadicHodgeTheory/DeRham/LocalToGlobal/Main.lean#L28-L97)) **simultaneously** (not merely as a toy), plug in:
+> **Scope note:** The numerical calculation below is a **consistency check on the exponent budget** — it plugs in concrete trial constants ($b = 1, c = 1, \Delta = 7, P = 8$, not extracted from a specific non-de Rham representation) to verify that all inequalities in `exists_modification`, `localIdentity` ([`LocalIdentity/Main.lean:18-52`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PadicHodgeTheory/DeRham/LocalIdentity/Main.lean#L18-L52)), and `loc` ([`LocalToGlobal/Main.lean:28-97`](https://github.com/jawest/gln-verification/blob/9924a353b78b2920c20fdf585ae0e302d6206451/PadicHodgeTheory/DeRham/LocalToGlobal/Main.lean#L28-L97)) are simultaneously satisfiable at finite precision $K$.
+
+Plug in the trial parameters:
 $$p = 3, \quad |d| = 2, \quad C = 1 \;\; (C_0 = C + 2 = 3), \quad m_0 = 2, \quad \Delta_0 = |d| C_0 + 1 = 7, \quad \Delta = 7, \quad P = 8, \quad b = 1, \quad c = 1.$$
 Using Lean's exact formulas:
 - $Q = P + C_0 = 11 > 1 = C$,
