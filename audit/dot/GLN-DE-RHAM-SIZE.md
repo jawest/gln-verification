@@ -587,6 +587,8 @@ This control checks the intended normalization and the meaning of the complexity
 
 It also illustrates why the power $j$ must appear through the product $j\log q$. The uniform conclusion includes arbitrarily high powers of any fixed good prime.
 
+[Companion: why nearly opposite Frobenius marks cancel](GLN-FROBENIUS-CANCELLATION.md), including the uniform estimate passed to the trace-size argument.
+
 ## 10. What remains to be explained independently
 
 The source provides a concrete chain of lemmas from the controlled period condition to a polynomial trace-size estimate. The reconstruction above follows the quantifier order, the scaling argument in `Generation.hasCurves`, the spread contradiction, the bounded-quotient transition and the final induction.
